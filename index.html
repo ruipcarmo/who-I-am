@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f3eadb">
+<meta name="theme-color" content="#e6edf4">
 <title>Who Am I? — daily quiz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Same family as Eras: parchment, ink, Fraunces + Work Sans. Accent: deep blue for "mystery". */
-:root{color-scheme:light dark;--bg:light-dark(#f3eadb,#1d1813);--card:light-dark(#fffaf0,#2a231c);--line:light-dark(#d9c9ab,#4a3d30);--ink:light-dark(#2a2118,#f1e7d6);--mute:light-dark(#7a6a55,#b5a58d);--acc:light-dark(#2c5d8a,#6fa3d6);--ok:#4f7a3a;--bad:#b5482b}
+:root{color-scheme:light dark;--bg:light-dark(#e6edf4,#121a24);--card:light-dark(#f8fbfe,#1b2633);--line:light-dark(#c3d0de,#2f3f52);--ink:light-dark(#16263a,#e3ecf5);--mute:light-dark(#5a6d82,#9fb2c6);--acc:light-dark(#2f5fa7,#7fb0ee);--ok:#3d7a4f;--bad:#b5482b}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Work Sans",system-ui,sans-serif;overflow-x:clip}
@@ -19,8 +19,8 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wrap{max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .top{display:flex;align-items:center;gap:8px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
-.top h1{font-size:20px;white-space:nowrap;font-weight:800;flex:1;letter-spacing:-.01em}.top h1 span{color:var(--acc)}
-.ib{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:14px;padding:0 8px}
+.top h1{font-size:18px;white-space:nowrap;font-weight:800;flex:1;letter-spacing:-.01em}.top h1 span{color:var(--acc)}
+.ib{min-width:40px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:14px;padding:0 6px}.top{gap:6px!important}
 .streak{font-weight:600;color:var(--acc);white-space:nowrap}
 .sub{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:12px 0 8px;color:var(--mute);font-size:14px}
 .sub b{color:var(--ink);font-family:Fraunces,serif;font-size:20px;font-weight:600}
@@ -64,6 +64,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .stats div{background:var(--bg);border-radius:10px;padding:8px 2px;text-align:center}.stats b{display:block;font-family:Fraunces,serif;font-size:20px;line-height:1}.stats span{font-size:11px;color:var(--mute)}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600}
 .row .pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.timer{display:flex;align-items:center;gap:10px;margin:0 0 8px}.timer[hidden]{display:none}.tbar{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.tbar i{display:block;height:100%;width:100%;background:var(--ok);border-radius:4px;transition:width .2s linear,background .3s}.timer.low .tbar i{background:var(--bad)}.timer span{font-weight:600;font-variant-numeric:tabular-nums;min-width:44px;text-align:right}.timer.low span{color:var(--bad)}
+.tip{color:var(--ok)!important;font-weight:600;text-align:center;margin:10px 0 0!important}.tip[hidden]{display:none}.myrec{text-align:center;color:var(--mute);margin:12px 0!important}.lb ol{font-size:17px}.lb li:nth-child(1) b::before{content:'🥇 '}.lb li:nth-child(2) b::before{content:'🥈 '}.lb li:nth-child(3) b::before{content:'🥉 '}
+.gain{font-family:'Work Sans',sans-serif;font-size:16px;color:var(--ok);font-weight:600;vertical-align:middle}
+.stats.s2{grid-template-columns:1fr 1fr}.nrec{color:var(--ok)!important;font-weight:600;text-align:center}
+.nick{display:flex;gap:8px;margin-top:10px}.nick input{flex:1;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;font:inherit;color:inherit}.nick button{min-height:46px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-weight:600;padding:0 14px}.nick button:disabled{background:var(--ok)}
+.lb h3{font-family:Fraunces,serif;font-size:18px;margin:14px 0 6px}.lb ol{margin:0;padding:0 0 0 24px}.lb li{padding:4px 0;border-bottom:1px solid var(--line)}.lb li span{display:inline-block;min-width:70%}.lb li b{float:right}.lb li.me{color:var(--acc);font-weight:600}.lb p{color:var(--mute);font-size:14px}
 .next{text-align:center;color:var(--mute);font-size:13px;margin:10px 0 0}
 .over{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;justify-content:center;z-index:20}
 .over.on{display:flex}
@@ -76,8 +82,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 </head>
 <body>
 <div class="wrap">
-<header class="top"><h1 id="h1"></h1><span class="streak" id="streak"></span><button class="ib" id="bLang" aria-label="Language"></button><button class="ib" id="bMus" aria-label="Music"></button><button class="ib" id="bArch" aria-label="Archive">📅</button><button class="ib" id="bHelp" aria-label="How to play">?</button></header>
+<header class="top"><h1 id="h1"></h1><span class="streak" id="streak"></span><button class="ib" id="bLang" aria-label="Language"></button><button class="ib" id="bMus" aria-label="Music"></button><button class="ib" id="bTop" aria-label="Top 10">🏆</button><button class="ib" id="bArch" aria-label="Archive">📅</button><button class="ib" id="bHelp" aria-label="How to play">?</button></header>
 <div class="sub"><b id="title"></b><span id="date"></span></div>
+<div class="timer" id="timer" hidden><div class="tbar"><i id="tbar"></i></div><span id="tsec"></span></div>
 <div><span class="chip" id="cat"></span><span class="prog" id="prog"></span></div>
 <ol class="clues" id="clues"></ol>
 <section class="ans" id="ans"></section>
@@ -97,10 +104,10 @@ const P=[["science", "Albert Einstein", "Albert Einstein", ["einstein"], ["I was
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 let LANG=(()=>{try{const v=localStorage.getItem('who_lang');if(v)return v;}catch(e){}return /^pt/i.test(navigator.language||'')?'pt':'en';})();
 const TX={
-en:{h1:'Who Am I<span>?</span>',arch:'Archive',puz:'Challenge #',archn:'Archive #',prac:'Practice',unl:'Unlimited',cat:{history:'🏛️ History',science:'🔬 Science & tech',arts:'🎭 Arts & culture',sport:'🏅 Sport'},lock:n=>'Clue '+n+' — unlocks after a guess',skip:'Show next clue (costs a try)',ph:'Type a name…',skipped:'skipped',notfound:'Pick a name from the list.',already:'You already tried that one.',wrongm:'Not quite — here\'s another clue.',win:['Genius!','Brilliant!','Great!','Nice one!','Phew, got it!'],lose:'Not this time',winp:n=>'You got it with '+n+(n===1?' clue.':' clues.'),losep:'Better luck tomorrow.',was:'It was',st:['Played','Won','Streak','Best'],copy:'Copy result',copied:'Copied ✓',sel:'Copy this text:',more:'Practice round',next:'Next challenge in ',sh:'practice',loc:'en-GB',today:'Today · ',newp:'New',solved:'Solved ✅',missed:'Missed ❌',prog:'In progress',archH:'Archive',archP:'Past daily challenges, and unlimited practice.',
-help:'<h2>How to play</h2><p>Every day there is one famous person to guess — the same for everyone.</p><p>You start with <b>one clue</b> and <b>six names</b>. Tap the one you think it is. Each wrong answer is crossed out and reveals the <b>next clue</b>, from hardest to easiest.</p><p>You have <b>five tries</b>. The fewer clues you need, the better your score.</p><p>Come back each day to build your 🔥 streak, or play unlimited practice rounds.</p>',play:'Let\'s play',name:'Who Am I?'},
-pt:{h1:'Quem Sou Eu<span>?</span>',arch:'Arquivo',puz:'Desafio n.º ',archn:'Arquivo n.º ',prac:'Treino',unl:'Ilimitado',cat:{history:'🏛️ História',science:'🔬 Ciência e tecnologia',arts:'🎭 Artes e cultura',sport:'🏅 Desporto'},lock:n=>'Pista '+n+' — abre depois de uma resposta',skip:'Ver a próxima pista (gasta uma tentativa)',ph:'Escreve um nome…',skipped:'passou',notfound:'Escolhe um nome da lista.',already:'Já tentaste esse.',wrongm:'Não é — aqui vai outra pista.',win:['Génio!','Brilhante!','Ótimo!','Boa!','Ufa, conseguiste!'],lose:'Desta vez não',winp:n=>'Acertaste com '+n+(n===1?' pista.':' pistas.'),losep:'Amanhã há mais.',was:'Era',st:['Jogos','Vitórias','Série','Recorde'],copy:'Copiar resultado',copied:'Copiado ✓',sel:'Copia este texto:',more:'Ronda de treino',next:'Próximo desafio daqui a ',sh:'treino',loc:'pt-PT',today:'Hoje · ',newp:'Novo',solved:'Resolvido ✅',missed:'Falhado ❌',prog:'Em curso',archH:'Arquivo',archP:'Desafios diários anteriores e treino ilimitado.',
-help:'<h2>Como jogar</h2><p>Todos os dias há uma pessoa famosa para adivinhar — a mesma para toda a gente.</p><p>Começas com <b>uma pista</b> e <b>seis nomes</b>. Toca no que achas que é. Cada resposta errada fica riscada e mostra a <b>pista seguinte</b>, da mais difícil para a mais fácil.</p><p>Tens <b>cinco tentativas</b>. Quanto menos pistas precisares, melhor.</p><p>Volta todos os dias para aumentar a tua 🔥 série, ou joga rondas de treino ilimitadas.</p>',play:'Vamos jogar',name:'Quem Sou Eu?'}};
+en:{h1:'Who Am I<span>?</span>',arch:'Archive',puz:'Challenge #',archn:'Archive #',prac:'Practice',unl:'Unlimited',cat:{history:'🏛️ History',science:'🔬 Science & tech',arts:'🎭 Arts & culture',sport:'🏅 Sport'},lock:n=>'Clue '+n+' — unlocks after a guess',skip:'Show next clue (costs a try)',ph:'Type a name…',skipped:'skipped',notfound:'Pick a name from the list.',already:'You already tried that one.',wrongm:'Not quite — here\'s another clue.',win:['Genius!','Brilliant!','Great!','Nice one!','Phew, got it!'],lose:'Not this time',winp:n=>'You got it with '+n+(n===1?' clue.':' clues.'),losep:'Better luck tomorrow.',was:'It was',st:['Played','Won','Streak','Best'],copy:'Copy result',copied:'Copied ✓',sel:'Copy this text:',more:'Practice round',next:'Next challenge in ',sh:'practice',loc:'en-GB',today:'Today · ',newp:'New',solved:'Solved ✅',missed:'Missed ❌',prog:'In progress',archH:'Archive',archP:'Past daily challenges, and Round mode.',
+help:'<h2>How to play</h2><p>Every day there is one famous person to guess — the same for everyone.</p><p>You start with <b>one clue</b> and <b>six names</b>. Tap the one you think it is. Each wrong answer is crossed out and reveals the <b>next clue</b>, from hardest to easiest.</p><p>You have <b>five tries</b>. The fewer clues you need, the better your score.</p><p>Come back each day to build your 🔥 streak.</p><p><b>🏁 Round mode:</b> every round you get fewer tries (5, then 4, 3 and finally 2). You have <b>20 seconds</b> per round. Points = round × (12 − 2 × clues used). Miss one and it\'s game over — enter your name and aim for the <b>Top 10</b>!</p>',play:'Let\'s play',name:'Who Am I?',nextR:'Next round',again:'Try again',run:'Round ',pts:' pts',rec:'Record: ',over:'Game over',timeup:'Time\'s up! ⏱',topSub:'Best scores in Round mode, from players all over the world.',topSubL:'Best scores in Round mode on this device.',yourRec:'Your record: ',savedTip:'Saved! See where you rank in 🏆 at the top.',playRun:'🏁 Play Round mode',score:'Score',best:'Record',newrec:'New record! 🎉',gain:p=>'+'+p+' points',roundOk:n=>'Round '+n+' complete',nick:'Your name',save:'Save to Top 10',saved:'Saved ✓',top:'🏆 Top 10',topLocal:'🏆 Top 10 (this device)',loading:'Loading…',noTop:'No scores yet — be the first!',runMode:'🏁 Round mode',runSub:'Harder every round',triesL:n=>n+' tries this round'},
+pt:{h1:'Quem Sou Eu<span>?</span>',arch:'Arquivo',puz:'Desafio n.º ',archn:'Arquivo n.º ',prac:'Treino',unl:'Ilimitado',cat:{history:'🏛️ História',science:'🔬 Ciência e tecnologia',arts:'🎭 Artes e cultura',sport:'🏅 Desporto'},lock:n=>'Pista '+n+' — abre depois de uma resposta',skip:'Ver a próxima pista (gasta uma tentativa)',ph:'Escreve um nome…',skipped:'passou',notfound:'Escolhe um nome da lista.',already:'Já tentaste esse.',wrongm:'Não é — aqui vai outra pista.',win:['Génio!','Brilhante!','Ótimo!','Boa!','Ufa, conseguiste!'],lose:'Desta vez não',winp:n=>'Acertaste com '+n+(n===1?' pista.':' pistas.'),losep:'Amanhã há mais.',was:'Era',st:['Jogos','Vitórias','Série','Recorde'],copy:'Copiar resultado',copied:'Copiado ✓',sel:'Copia este texto:',more:'Ronda de treino',next:'Próximo desafio daqui a ',sh:'treino',loc:'pt-PT',today:'Hoje · ',newp:'Novo',solved:'Resolvido ✅',missed:'Falhado ❌',prog:'Em curso',archH:'Arquivo',archP:'Desafios diários anteriores e Modo Ronda.',
+help:'<h2>Como jogar</h2><p>Todos os dias há uma pessoa famosa para adivinhar — a mesma para toda a gente.</p><p>Começas com <b>uma pista</b> e <b>seis nomes</b>. Toca no que achas que é. Cada resposta errada fica riscada e mostra a <b>pista seguinte</b>, da mais difícil para a mais fácil.</p><p>Tens <b>cinco tentativas</b>. Quanto menos pistas precisares, melhor.</p><p>Volta todos os dias para aumentar a tua 🔥 série.</p><p><b>🏁 Modo Ronda:</b> a cada ronda tens menos tentativas (5, depois 4, 3 e por fim 2). Tens <b>20 segundos</b> por ronda. Pontos = ronda × (12 − 2 × pistas usadas). Se falhares, o jogo acaba — escreve o teu nome e tenta entrar no <b>Top 10</b>!</p>',play:'Vamos jogar',name:'Quem Sou Eu?',nextR:'Próxima ronda',again:'Tenta de novo',run:'Ronda ',pts:' pts',rec:'Recorde: ',over:'Fim do jogo',timeup:'Acabou o tempo! ⏱',topSub:'As melhores pontuações do Modo Ronda, de jogadores de todo o mundo.',topSubL:'As melhores pontuações do Modo Ronda neste aparelho.',yourRec:'O teu recorde: ',savedTip:'Guardado! Vê em que lugar ficaste no 🏆 lá em cima.',playRun:'🏁 Jogar Modo Ronda',score:'Pontos',best:'Recorde',newrec:'Novo recorde! 🎉',gain:p=>'+'+p+' pontos',roundOk:n=>'Ronda '+n+' concluída',nick:'O teu nome',save:'Guardar no Top 10',saved:'Guardado ✓',top:'🏆 Top 10',topLocal:'🏆 Top 10 (neste aparelho)',loading:'A carregar…',noTop:'Ainda sem pontuações — sê o primeiro!',runMode:'🏁 Modo Ronda',runSub:'Cada vez mais difícil',triesL:n=>n+' tentativas nesta ronda'}};
 const L=()=>TX[LANG];
 const nm=i=>LANG==='pt'?P[i][2]:P[i][1];
 const clues=i=>{const c=LANG==='pt'?P[i][5]:P[i][4];return [c[1],c[2],c[0],c[3],c[4]];};
@@ -120,24 +127,81 @@ let OPTS=[];
 function makeOpts(n,ans){const r=rng(n*7907+13),same=P.map((p,i)=>i).filter(i=>i!==ans&&P[i][0]===P[ans][0]);
   for(let i=same.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[same[i],same[j]]=[same[j],same[i]];}
   const o=[ans,...same.slice(0,5)];for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]];}return o;}
-function load(n){N=n;ANS=pick(n);OPTS=makeOpts(n,ANS);S=store.get('who2_'+n,null)||{g:[],done:false,won:false};$('msg').textContent='';render();window.scrollTo({top:0});}
-const save=()=>store.set('who2_'+N,S);
-const shown=()=>S.done?5:Math.min(5,S.g.length+1);
+function load(n){RUNP=false;N=n;ANS=pick(n);OPTS=makeOpts(n,ANS);S=store.get('who2_'+n,null)||{g:[],done:false,won:false};$('msg').textContent='';render();window.scrollTo({top:0});}
+const LB_URL='https://script.google.com/macros/s/AKfycbwFN8_afjNK5fRwtFq4yQAqWFCjBN9KK8wPhWyCMHEqlotVBsmLAst3gJ38tKaO5CRu/exec';
+/* ---------- sound effects (generated, follow the 🔊 button) ---------- */
+const SFX=(()=>{let ctx=null,noise=null;
+  const on=()=>{try{return localStorage.getItem('cl_music')!=='0';}catch(e){return true;}};
+  function c(){if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}
+      const len=ctx.sampleRate*1.5;noise=ctx.createBuffer(1,len,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;}
+    if(ctx.state==='suspended')ctx.resume();return ctx;}
+  addEventListener('pointerdown',()=>{if(on())c();},{capture:true,passive:true});
+  function tone(type,f,t,dur,vol,f2){const x=c();if(!x)return;const o=x.createOscillator(),g=x.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.005);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(x.destination);o.start(t);o.stop(t+dur+0.02);}
+  function burst(t,dur,vol,freq,q){const x=c();if(!x)return;const s=x.createBufferSource();s.buffer=noise;const bp=x.createBiquadFilter();bp.type='bandpass';bp.frequency.value=freq;bp.Q.value=q;
+    const g=x.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.003);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    s.connect(bp);bp.connect(g);g.connect(x.destination);s.start(t,Math.random()*1.2,dur+0.05);}
+  return {
+    tick(hi){if(!on()||!c())return;const t=ctx.currentTime;burst(t,0.05,0.5,hi?2600:1800,6);tone('sine',hi?1250:950,t,0.05,0.12);},
+    warn(){if(!on()||!c())return;const t=ctx.currentTime;tone('square',1320,t,0.09,0.07);tone('square',1320,t+0.15,0.09,0.07);},
+    clap(){if(!on()||!c())return;const x=ctx,t=x.currentTime;
+      const comp=x.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;const out=x.createGain();out.gain.value=1.6;comp.connect(out);out.connect(x.destination);
+      const T=(type,f,st,dur,vol)=>{const o=x.createOscillator(),g=x.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0.0001,st);g.gain.exponentialRampToValueAtTime(vol,st+0.01);g.gain.exponentialRampToValueAtTime(0.0001,st+dur);o.connect(g);g.connect(comp);o.start(st);o.stop(st+dur+0.02);};
+      /* fanfare: ta-da-da-DAAA */
+      [[523,0,.12],[659,.12,.12],[784,.24,.12],[1047,.38,.7]].forEach(([f,d,l])=>{T('square',f,t+d,l,0.09);T('triangle',f*2,t+d,l,0.05);});
+      /* crowd "woo!" — many voices gliding up through vowel-like filters */
+      for(let v=0;v<14;v++){const st=t+0.3+Math.random()*0.35,dur=1.2+Math.random()*0.8,f0=180+Math.random()*260;
+        const o=x.createOscillator(),g=x.createGain(),f1=x.createBiquadFilter(),f2=x.createBiquadFilter();o.type='sawtooth';
+        o.frequency.setValueAtTime(f0,st);o.frequency.exponentialRampToValueAtTime(f0*1.7,st+0.35);o.frequency.exponentialRampToValueAtTime(f0*1.25,st+dur);
+        f1.type='bandpass';f1.frequency.setValueAtTime(500,st);f1.frequency.linearRampToValueAtTime(900,st+0.3);f1.Q.value=4;
+        f2.type='bandpass';f2.frequency.value=1300+Math.random()*500;f2.Q.value=5;
+        g.gain.setValueAtTime(0.0001,st);g.gain.exponentialRampToValueAtTime(0.09,st+0.12);g.gain.exponentialRampToValueAtTime(0.0001,st+dur);
+        o.connect(f1);o.connect(f2);f1.connect(g);f2.connect(g);g.connect(comp);o.start(st);o.stop(st+dur+0.05);}
+      /* loud, dense applause */
+      const B=(st,dur,vol,freq)=>{const sN=x.createBufferSource();sN.buffer=noise;const bp=x.createBiquadFilter();bp.type='bandpass';bp.frequency.value=freq;bp.Q.value=1.1;const g=x.createGain();
+        g.gain.setValueAtTime(0.0001,st);g.gain.exponentialRampToValueAtTime(vol,st+0.002);g.gain.exponentialRampToValueAtTime(0.0001,st+dur);sN.connect(bp);bp.connect(g);g.connect(comp);sN.start(st,Math.random()*1.2,dur+0.05);};
+      for(let i=0;i<180;i++){const r=Math.random(),st=t+0.25+2.6*r*r;const fade=1-Math.max(0,(st-t-1.6)/1.3);B(st,0.05+Math.random()*0.05,(0.5+Math.random()*0.5)*Math.max(0.15,fade),800+Math.random()*2200);}},
+    wrong(){if(!on()||!c())return;const t=ctx.currentTime;tone('square',220,t,0.18,0.08,170);tone('square',165,t+0.2,0.28,0.08,120);},
+    lose(){if(!on()||!c())return;const t=ctx.currentTime;[392,370,349,294].forEach((f,i)=>tone('triangle',f,t+i*0.32,i===3?0.9:0.3,0.18,i===3?262:null));}
+  };})();
+let RUN=null,RUNP=false;
+const TLIM=20000;
+function tick(){const el=$('timer');if(!el)return;
+  if(!RUNP||!S||S.done||!S.t0){el.hidden=true;return;}
+  el.hidden=false;const rem=Math.max(0,TLIM-(Date.now()-S.t0));const sec=Math.ceil(rem/1000);
+  if(sec!==tick.last&&sec>0&&rem<TLIM-300){tick.last=sec;if(sec<=5)SFX.warn();else SFX.tick(sec%2===0);}
+  $('tbar').style.width=(rem/TLIM*100)+'%';$('tsec').textContent='⏱ '+sec+'s';el.classList.toggle('low',rem<=5000);
+  if(rem<=0){S.done=true;S.won=false;S.timeout=true;SFX.lose();finish();}}
+setInterval(tick,200);
+const triesFor=l=>l<=2?5:l<=4?4:l<=6?3:2;
+const maxT=()=>RUNP?triesFor(RUN.level):5;
+const roundPts=(l,k)=>l*(12-2*k);
+function loadRun(cont){
+  if(!cont||!RUN||RUN.over)RUN={level:1,score:0,over:false,used:[]};
+  const seed=Math.floor(Math.random()*899999)+1,free=P.map((_,i)=>i).filter(i=>!RUN.used.includes(i));
+  if(!free.length)RUN.used=[];
+  const pool=free.length?free:P.map((_,i)=>i);RUN.ans=pool[Math.floor(Math.random()*pool.length)];RUN.seed=seed;RUN.used.push(RUN.ans);
+  startRun();S={g:[],done:false,won:false,t0:Date.now()};saveRun();$('msg').textContent='';render();window.scrollTo({top:0});}
+function startRun(){RUNP=true;N=100000+RUN.seed;ANS=RUN.ans;OPTS=makeOpts(N,ANS);}
+function saveRun(){store.set('who_run',{RUN,S});}
+function resumeRun(){const d=store.get('who_run',null);if(d&&d.RUN&&!d.RUN.over&&d.S){RUN=d.RUN;startRun();S=d.S;if(!S.t0)S.t0=Date.now();render();window.scrollTo({top:0});return true;}return false;}
+const save=()=>{if(RUNP)saveRun();else store.set('who2_'+N,S);};
+const shown=()=>S.done?5:Math.min(maxT(),S.g.length+1);
 function render(){
   document.documentElement.lang=LANG;const T=L();
   $('h1').innerHTML=T.h1;$('bLang').textContent=LANG==='pt'?'EN':'PT';$('bSkip').textContent=T.skip;
-  $('streak').textContent=stats.streak?'🔥 '+stats.streak:'';
-  $('title').textContent=isDaily(N)?(N===TODAY?T.puz+N:T.archn+N):T.prac;
-  $('date').textContent=isDaily(N)?dateOf(N).toLocaleDateString(T.loc,{day:'numeric',month:'short',year:'numeric'}):T.unl;
+  $('streak').style.display='none';
+  $('title').textContent=RUNP?T.run+RUN.level+' · '+RUN.score+T.pts:(isDaily(N)?(N===TODAY?T.puz+N:T.archn+N):T.prac);
+  $('date').textContent=RUNP?T.rec+store.get('who_best',0)+T.pts:(stats.streak?'🔥 '+stats.streak+' · ':'')+dateOf(N).toLocaleDateString(T.loc,{day:'numeric',month:'short',year:'numeric'});
   $('cat').textContent=T.cat[P[ANS][0]];
   const c=clues(ANS),k=shown();let h='';
   for(let i=0;i<k;i++)h+='<li class="clue"><i>'+(i+1)+'</i><span>'+esc(c[i])+'</span></li>';
   $('clues').innerHTML=h;
-  $('prog').innerHTML=[0,1,2,3,4].map(i=>'<i'+(i<k?' class="on"':'')+'></i>').join('');
+  $('prog').innerHTML=Array.from({length:maxT()},(_,i)=>i).map(i=>'<i'+(i<k?' class="on"':'')+'></i>').join('');
   $('prog').style.display=S.done?'none':'';
   $('opts').innerHTML=OPTS.map(i=>'<button class="opt" data-i="'+i+'"'+(S.g.includes(i)?' disabled':'')+'>'+esc(nm(i))+'</button>').join('');
-  $('bSkip').style.display=S.g.length>=4?'none':'';
-  $('play').style.display=S.done?'none':'block';
+  $('bSkip').style.display=S.g.length>=maxT()-1?'none':'';
+  tick();$('play').style.display=S.done?'none':'block';
   {const w=$('clues').parentNode;if(S.done){w.insertBefore($('ans'),$('clues'));w.insertBefore($('res'),$('clues'));$('ans').style.marginBottom='0';$('clues').style.marginTop='12px';}else{w.insertBefore($('ans'),$('play'));w.insertBefore($('res'),$('play').nextSibling.nextSibling);}}
   if(S.done){$('msg').textContent='';const a=$('ans');a.style.display='block';a.className='ans'+(S.won?'':' lost');a.innerHTML='<small>'+T.was+'</small><h2>'+esc(nm(ANS))+'</h2>';showResult();}
   else{$('ans').style.display='none';$('res').style.display='none';}
@@ -148,11 +212,17 @@ function flash(t){$('msg').textContent=t;const p=$('play');p.classList.remove('s
 function flash(t){$('msg').textContent=t;}
 function guess(i){if(S.done||S.g.includes(i))return;S.g.push(i);after(i===ANS);}
 function after(ok){
-  if(ok){S.done=true;S.won=true;finish();}
-  else if(S.g.length>=5){S.done=true;S.won=false;finish();}
-  else{save();render();if(S.g[S.g.length-1]!==-1){const p=$('opts');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');}}
+  if(ok){S.done=true;S.won=true;SFX.clap();finish();}
+  else if(S.g.length>=maxT()){S.done=true;S.won=false;SFX.lose();finish();}
+  else{if(S.g[S.g.length-1]!==-1)SFX.wrong();save();render();if(S.g[S.g.length-1]!==-1){const p=$('opts');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');}}
 }
 function finish(){
+  if(RUNP){
+    if(S.won){RUN.last=roundPts(RUN.level,S.g.length);RUN.score+=RUN.last;}
+    else{RUN.over=true;const b=store.get('who_best',0);RUN.newRec=RUN.score>b;if(RUN.newRec)store.set('who_best',RUN.score);
+      try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'who-round-over-L'+RUN.level,title:'who round over',event:true});}catch(e){}}
+    saveRun();document.activeElement&&document.activeElement.blur();render();return;
+  }
   const N_=N;try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'who-'+(isDaily(N_)?'daily':'practice')+'-'+(S.won?'win':'loss'),title:'who finished',event:true});}catch(e){}
   if(isDaily(N)&&N===TODAY&&!S.counted){S.counted=true;stats.played++;
     if(S.won){stats.won++;stats.streak=stats.last===N-1?stats.streak+1:1;stats.last=N;stats.best=Math.max(stats.best,stats.streak);}else stats.streak=0;
@@ -164,19 +234,42 @@ function shareText(){const k=S.g.length;
   return L().name+' '+(isDaily(N)?'#'+N:L().sh)+' '+(S.won?k+'/5':'X/5')+'\n'+sq+(stats.streak&&N===TODAY?'\n🔥 '+stats.streak:'')+'\n'+location.href.split('#')[0];}
 function untilMidnight(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.floor((m-n)/1000);return Math.floor(s/3600)+'h '+String(Math.floor(s%3600/60)).padStart(2,'0')+'m';}
 function showResult(){const T=L(),r=$('res');r.style.display='block';const k=S.g.length;
+  if(RUNP){
+    if(S.won){r.innerHTML='<h2>'+T.win[Math.min(k,5)-1]+' <span class="gain">'+T.gain(RUN.last)+'</span></h2><p>'+T.roundOk(RUN.level)+' · '+T.score+': <b>'+RUN.score+'</b></p><div class="row"><button class="pri" id="bMore">'+T.nextR+' →</button></div>';
+      $('bMore').onclick=()=>{RUN.level++;loadRun(true);};}
+    else{const best=store.get('who_best',0),nick=store.get('who_nick','');
+      r.innerHTML='<h2>'+(S.timeout?T.timeup:T.over)+'</h2><p>'+T.run+RUN.level+'</p><div class="stats s2"><div><b>'+RUN.score+'</b><span>'+T.score+'</span></div><div><b>'+best+'</b><span>'+T.best+'</span></div></div>'+
+        (RUN.newRec?'<p class="nrec">'+T.newrec+'</p>':'')+'<div class="row"><button class="pri" id="bMore">'+T.again+'</button></div>'+
+        (RUN.score>0&&!RUN.sent?'<div class="nick"><input id="nick" maxlength="14" placeholder="'+T.nick+'" value="'+esc(nick)+'" autocomplete="nickname"><button id="bSave">'+T.save+'</button></div>':'')+'<p class="tip" id="tip"'+(RUN.sent?'':' hidden')+'>'+T.savedTip+'</p>';
+      $('bMore').onclick=()=>loadRun(false);
+      if($('bSave'))$('bSave').onclick=()=>{const n=$('nick').value.trim().slice(0,14);if(!n){$('nick').focus();return;}store.set('who_nick',n);RUN.sent=true;saveRun();$('bSave').disabled=true;$('bSave').textContent=T.saved;$('tip').hidden=false;submitScore(n,RUN.score,RUN.level);};}
+    return;}
   r.innerHTML='<h2>'+(S.won?T.win[k-1]:T.lose)+'</h2><p>'+(S.won?T.winp(k):T.losep)+'</p>'+
   '<div class="stats"><div><b>'+stats.played+'</b><span>'+T.st[0]+'</span></div><div><b>'+(stats.played?Math.round(stats.won/stats.played*100):0)+'%</b><span>'+T.st[1]+'</span></div><div><b>'+stats.streak+'</b><span>'+T.st[2]+'</span></div><div><b>'+stats.best+'</b><span>'+T.st[3]+'</span></div></div>'+
-  '<div class="row"><button class="pri" id="bShare">'+T.copy+'</button><button id="bMore">'+T.more+'</button></div>'+(N===TODAY?'<p class="next">'+T.next+untilMidnight()+'</p>':'');
+  '<div class="row"><button class="pri" id="bShare">'+T.copy+'</button><button id="bMore">'+(S.won?T.nextR:T.again)+' →</button></div>'+(N===TODAY?'<p class="next">'+T.next+untilMidnight()+'</p>':'');
   $('bShare').onclick=()=>{const t=shareText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('bShare').textContent=L().copied;}).catch(()=>{prompt(L().sel,t);});};
-  $('bMore').onclick=()=>load(100000+Math.floor(Math.random()*899999));}
+  $('bMore').onclick=()=>{if(!resumeRun())loadRun(false);};}
+/* ---------- top 10 ---------- */
+function localTop(){return store.get('who_top',[]);}
+function drawTop(list,global){const T=L(),me=store.get('who_nick','');const el=$('top');if(!el)return;
+  $('topSub')&&($('topSub').textContent=global?T.topSub:T.topSubL);
+  el.innerHTML=list.length?'<ol>'+list.slice(0,10).map(x=>'<li'+(me&&x.n===me?' class="me"':'')+'><span>'+esc(x.n)+'</span><b>'+x.s+'</b></li>').join('')+'</ol>':'<p>'+T.noTop+'</p>';}
+function showTop(){const T=L();sheet('<h2>🏆 Top 10</h2><p id="topSub">'+(LB_URL?T.topSub:T.topSubL)+'</p><div class="lb" id="top"><p>'+T.loading+'</p></div><p class="myrec">'+T.yourRec+'<b>'+store.get('who_best',0)+'</b>'+T.pts+'</p><div class="row"><button class="pri" id="bPlayRun">'+T.playRun+'</button></div>');
+  $('bPlayRun').onclick=()=>{close();if(!resumeRun())loadRun(false);};
+  if(!LB_URL){drawTop(localTop(),false);return;}
+  fetch(LB_URL+'?a=top&g=who').then(r=>r.json()).then(l=>drawTop(l,true)).catch(()=>drawTop(localTop(),false));}
+$('bTop').onclick=showTop;
+function submitScore(n,sc,lv){const t=localTop();t.push({n,s:sc});t.sort((a,b)=>b.s-a.s);store.set('who_top',t.slice(0,10));
+  if(!LB_URL)return;
+  fetch(LB_URL+'?a=add&g=who&n='+encodeURIComponent(n)+'&s='+sc+'&l='+lv).then(r=>r.json()).then(l=>drawTop(l,true)).catch(()=>{});}
 function sheet(h){$('sheet').innerHTML='<button class="x" id="bX" aria-label="Close">×</button>'+h;$('over').classList.add('on');$('bX').onclick=close;}
 function close(){$('over').classList.remove('on');}
 $('over').onclick=e=>{if(e.target.id==='over')close();};addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 function help(){sheet(L().help+'<div class="row"><button class="pri" id="bOk">'+L().play+'</button></div>');$('bOk').onclick=close;}
 $('bHelp').onclick=help;
 $('bArch').onclick=()=>{const T=L(),rows=[];for(let n=TODAY;n>=Math.max(1,TODAY-29);n--){const s=store.get('who2_'+n,null);rows.push('<button data-n="'+n+'"><b>'+(n===TODAY?T.today:'')+'#'+n+'</b><span>'+dateOf(n).toLocaleDateString(T.loc,{day:'numeric',month:'short'})+' · '+(!s?T.newp:s.done?(s.won?T.solved:T.missed):T.prog)+'</span></button>');}
-  sheet('<h2>'+T.archH+'</h2><p>'+T.archP+'</p><div class="alist"><button data-n="p"><b>🎲 '+T.more+'</b><span>'+T.unl+'</span></button>'+rows.join('')+'</div>');
-  $('sheet').querySelector('.alist').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;close();load(b.dataset.n==='p'?100000+Math.floor(Math.random()*899999):+b.dataset.n);};};
+  sheet('<h2>'+T.archH+'</h2><p>'+T.archP+'</p><div class="alist"><button data-n="p"><b>'+T.runMode+'</b><span>'+T.runSub+'</span></button>'+rows.join('')+'</div>');
+  $('sheet').querySelector('.alist').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;close();if(b.dataset.n==='p'){if(!resumeRun())loadRun(false);}else load(+b.dataset.n);};};
 $('bLang').onclick=()=>{LANG=LANG==='pt'?'en':'pt';try{localStorage.setItem('who_lang',LANG);}catch(e){}render();};
 /* ---------- background music (generated, no files) ---------- */
 const Music=(()=>{
