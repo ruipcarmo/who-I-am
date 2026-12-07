@@ -153,6 +153,7 @@ function after(ok){
   else{save();render();if(S.g[S.g.length-1]!==-1){const p=$('opts');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');}}
 }
 function finish(){
+  const N_=N;try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'who-'+(isDaily(N_)?'daily':'practice')+'-'+(S.won?'win':'loss'),title:'who finished',event:true});}catch(e){}
   if(isDaily(N)&&N===TODAY&&!S.counted){S.counted=true;stats.played++;
     if(S.won){stats.won++;stats.streak=stats.last===N-1?stats.streak+1:1;stats.last=N;stats.best=Math.max(stats.best,stats.streak);}else stats.streak=0;
     store.set('who_stats',stats);}
@@ -211,5 +212,6 @@ load(TODAY);
 if(!store.get('who_seen',false)){store.set('who_seen',true);help();}
 }
 </script>
+<script data-goatcounter="https://challengelab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
